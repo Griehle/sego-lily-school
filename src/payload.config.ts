@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url'
 
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
+import { MediaBlock } from './blocks/MediaBlock/config'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 
@@ -22,5 +23,5 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: sqliteAdapter({ client: { url: process.env.DATABASE_URL || 'file:./sego-lily.db' } }),
   sharp,
-  plugins: [layoutPlugin({ collections: ['pages'], linkRelationTo: ['pages'] })],
+  plugins: [layoutPlugin({ collections: ['pages'], linkRelationTo: ['pages'], extraBlocks: [MediaBlock] })],
 })

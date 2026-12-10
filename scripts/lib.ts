@@ -107,6 +107,9 @@ export const button = (label: string, url: string, opts: { align?: 'left' | 'cen
   size: 'lg',
   align: opts.align ?? 'left',
 })
+export const image = (id: number, opts: { caption?: string; square?: boolean } = {}) => ({
+  blockType: 'mediaBlock', media: id, caption: opts.caption, rounded: true, square: opts.square ?? false,
+})
 export const html = (value: string) => ({ blockType: 'html', html: value })
 
 export async function upsertPage(data: { slug: string; title: string; description?: string; hero?: unknown; layout: unknown[] }) {

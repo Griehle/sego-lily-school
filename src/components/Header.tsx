@@ -13,7 +13,7 @@ export function Header({ settings }: { settings: SiteSetting }) {
       <div className="container flex h-16 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 font-semibold" aria-label={settings.siteName}>
           {settings.logo && typeof settings.logo === 'object' ? (
-            <Media resource={settings.logo} className="!h-10 !w-auto" alt={settings.siteName} priority />
+            <Media resource={settings.logo} className="!w-auto" imgClassName="!h-12 !w-auto" alt={settings.siteName} priority />
           ) : null}
           <span className="hidden sm:inline">{settings.siteName}</span>
         </Link>

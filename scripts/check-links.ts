@@ -9,6 +9,7 @@ const UA = 'Mozilla/5.0 (compatible; link-check)'
 const paths = process.argv.slice(2)
 if (!paths.length) paths.push('/')
 
+const PENDING = new Set((process.env.PENDING ?? '').split(',').filter(Boolean)) // pages not built yet (warn only)
 const decode = (s: string) => s.replace(/&amp;/g, '&')
 let failures = 0
 const warn = (m: string) => console.log(`  WARN ${m}`)
@@ -55,9 +56,11 @@ for (const p of paths) {
       seen.set(key, `${verdict} ${s.code} ${s.type}`)
     }
     const [verdict, code, ...rest] = seen.get(key)!.split(' ')
-    if (verdict === 'bad') fail(`${isImg ? 'image' : 'link'} ${raw} -> ${code} ${rest.join(' ')}`)
+    if (verdict === 'bad' && PENDING.has(new URL(url).pathname)) warn(`${raw} -> pending page (not built yet)`)
+    else if (verdict === 'bad') fail(`${isImg ? 'image' : 'link'} ${raw} -> ${code} ${rest.join(' ')}`)
     else if (verdict === 'blocked') warn(`${raw} -> ${code} (site blocks bots; verify by hand)`)
   }
 }
 console.log(failures ? `\n${failures} failure(s)` : '\nAll links and images OK')
 process.exit(failures ? 1 : 0)
+export {}
