@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { RenderBlocks } from 'payload-page-layout/rsc'
+import { MediaBlockComponent } from '@/blocks/MediaBlock/Component'
 
 import { CMSLink } from '@/components/CMSLink'
 import { Media } from '@/components/Media'
@@ -35,7 +36,7 @@ export async function PageView({ slug }: { slug: string }) {
           {hero?.subheading && <p className="mt-2 text-lg text-muted-foreground">{hero.subheading}</p>}
         </div>
       )}
-      <RenderBlocks blocks={page.layout as never} renderLink={CMSLink} renderRichText={RichText} />
+      <RenderBlocks blocks={page.layout as never} renderLink={CMSLink} renderRichText={RichText} blockComponents={{ mediaBlock: MediaBlockComponent }} />
     </>
   )
 }

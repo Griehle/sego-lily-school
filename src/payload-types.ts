@@ -147,7 +147,7 @@ export interface Page {
     heading?: string | null;
     subheading?: string | null;
   };
-  layout: (ContentBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[];
+  layout: (ContentBlock | MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[];
   updatedAt: string;
   createdAt: string;
 }
@@ -205,7 +205,8 @@ export interface ContentBlock {
         /**
          * Optional. Add an image, video, slider, form, or a row. Text above still shows.
          */
-        blocks?: (SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock | ContentRowBlock)[] | null;
+        blocks?:
+          (MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock | ContentRowBlock)[] | null;
         enableLink?: boolean | null;
         link?: {
           type?: ('reference' | 'custom') | null;
@@ -227,6 +228,19 @@ export interface ContentBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'content';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaBlock".
+ */
+export interface MediaBlock {
+  media: number | Media;
+  caption?: string | null;
+  square?: boolean | null;
+  rounded?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -411,7 +425,7 @@ export interface ContentRowBlock {
         /**
          * Optional. Add an image, video, slider, form, or a row. Text above still shows.
          */
-        blocks?: (SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[] | null;
+        blocks?: (MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[] | null;
         enableLink?: boolean | null;
         link?: {
           type?: ('reference' | 'custom') | null;
@@ -565,6 +579,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         content?: T | ContentBlockSelect<T>;
+        mediaBlock?: T | MediaBlockSelect<T>;
         slider?: T | SliderBlockSelect<T>;
         flipbook?: T | FlipbookBlockSelect<T>;
         video?: T | VideoBlockSelect<T>;
@@ -587,6 +602,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
         blocks?:
           | T
           | {
+              mediaBlock?: T | MediaBlockSelect<T>;
               slider?: T | SliderBlockSelect<T>;
               flipbook?: T | FlipbookBlockSelect<T>;
               video?: T | VideoBlockSelect<T>;
@@ -607,6 +623,18 @@ export interface ContentBlockSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaBlock_select".
+ */
+export interface MediaBlockSelect<T extends boolean = true> {
+  media?: T;
+  caption?: T;
+  square?: T;
+  rounded?: T;
   id?: T;
   blockName?: T;
 }
@@ -693,6 +721,7 @@ export interface ContentRowBlockSelect<T extends boolean = true> {
         blocks?:
           | T
           | {
+              mediaBlock?: T | MediaBlockSelect<T>;
               slider?: T | SliderBlockSelect<T>;
               flipbook?: T | FlipbookBlockSelect<T>;
               video?: T | VideoBlockSelect<T>;

@@ -5,7 +5,7 @@ const BRIGHTWHEEL =
 
 export default async function seed() {
   const payload = await client()
-  const logo = await media('f03b6573-26a0-4a78-9cf1-38041d553a11/Sego+Lily+Branding+%283%29.jpg', "Sego Lily Children's Garden logo")
+  const logo = await media('d7448de1-0c91-4cb1-acfc-1b72480c0602/Sego+Lily+Branding.jpg', "Sego Lily Children's Garden logo")
   await payload.updateGlobal({
     slug: 'site-settings',
     data: {
