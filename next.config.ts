@@ -11,7 +11,10 @@ const nextConfig: NextConfig = {
     ]
   },
   transpilePackages: ['payload-page-layout'],
-  images: { localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/media/**' }] },
+  images: {
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/media/**' }],
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
+  },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })
