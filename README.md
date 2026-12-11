@@ -12,4 +12,4 @@ pnpm dev                    # http://localhost:3000, admin at /admin
 pnpm check:links / /about   # with the dev server running: verifies every link and image
 ```
 
-Each page lives in `scripts/pages/<name>.ts` and is built on its own branch.
+Each page lives in `scripts/pages/<name>.ts` and was built on its own branch (`page/<name>`). Contact form submissions are stored in the `contact-submissions` collection (admin only).

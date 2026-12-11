@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     pages: Page;
     media: Media;
+    'contact-submissions': ContactSubmission;
     users: User;
     sliders: Slider;
     flipbooks: Flipbook;
@@ -81,6 +82,7 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     sliders: SlidersSelect<false> | SlidersSelect<true>;
     flipbooks: FlipbooksSelect<false> | FlipbooksSelect<true>;
@@ -147,7 +149,9 @@ export interface Page {
     heading?: string | null;
     subheading?: string | null;
   };
-  layout: (ContentBlock | MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[];
+  layout: (
+    ContentBlock | MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock | ContactFormBlock
+  )[];
   updatedAt: string;
   createdAt: string;
 }
@@ -206,7 +210,17 @@ export interface ContentBlock {
          * Optional. Add an image, video, slider, form, or a row. Text above still shows.
          */
         blocks?:
-          (MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock | ContentRowBlock)[] | null;
+          | (
+              | MediaBlock
+              | ContactFormBlock
+              | SliderBlock
+              | FlipbookBlock
+              | VideoBlock
+              | HtmlBlock
+              | ButtonBlock
+              | ContentRowBlock
+            )[]
+          | null;
         enableLink?: boolean | null;
         link?: {
           type?: ('reference' | 'custom') | null;
@@ -241,6 +255,17 @@ export interface MediaBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'mediaBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock".
+ */
+export interface ContactFormBlock {
+  successMessage?: string | null;
+  submitLabel?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactForm';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -425,7 +450,8 @@ export interface ContentRowBlock {
         /**
          * Optional. Add an image, video, slider, form, or a row. Text above still shows.
          */
-        blocks?: (MediaBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[] | null;
+        blocks?:
+          (MediaBlock | ContactFormBlock | SliderBlock | FlipbookBlock | VideoBlock | HtmlBlock | ButtonBlock)[] | null;
         enableLink?: boolean | null;
         link?: {
           type?: ('reference' | 'custom') | null;
@@ -447,6 +473,30 @@ export interface ContentRowBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'contentRow';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions".
+ */
+export interface ContactSubmission {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  services?:
+    | (
+        | 'Morning Preschool'
+        | 'Afternoon Preschool'
+        | 'KinderCare Afterschool care'
+        | 'Summer Camps'
+        | 'Family Farm Programs'
+        | 'Other'
+      )[]
+    | null;
+  heardFrom?: ('Word of Mouth' | 'Google' | 'Social Media' | 'Local News') | null;
+  message?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -505,6 +555,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'contact-submissions';
+        value: number | ContactSubmission;
       } | null)
     | ({
         relationTo: 'users';
@@ -585,6 +639,7 @@ export interface PagesSelect<T extends boolean = true> {
         video?: T | VideoBlockSelect<T>;
         html?: T | HtmlBlockSelect<T>;
         button?: T | ButtonBlockSelect<T>;
+        contactForm?: T | ContactFormBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -603,6 +658,7 @@ export interface ContentBlockSelect<T extends boolean = true> {
           | T
           | {
               mediaBlock?: T | MediaBlockSelect<T>;
+              contactForm?: T | ContactFormBlockSelect<T>;
               slider?: T | SliderBlockSelect<T>;
               flipbook?: T | FlipbookBlockSelect<T>;
               video?: T | VideoBlockSelect<T>;
@@ -635,6 +691,16 @@ export interface MediaBlockSelect<T extends boolean = true> {
   caption?: T;
   square?: T;
   rounded?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock_select".
+ */
+export interface ContactFormBlockSelect<T extends boolean = true> {
+  successMessage?: T;
+  submitLabel?: T;
   id?: T;
   blockName?: T;
 }
@@ -722,6 +788,7 @@ export interface ContentRowBlockSelect<T extends boolean = true> {
           | T
           | {
               mediaBlock?: T | MediaBlockSelect<T>;
+              contactForm?: T | ContactFormBlockSelect<T>;
               slider?: T | SliderBlockSelect<T>;
               flipbook?: T | FlipbookBlockSelect<T>;
               video?: T | VideoBlockSelect<T>;
@@ -762,6 +829,20 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-submissions_select".
+ */
+export interface ContactSubmissionsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  services?: T;
+  heardFrom?: T;
+  message?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
