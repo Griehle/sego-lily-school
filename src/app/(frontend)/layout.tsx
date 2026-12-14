@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google'
+import { Fredoka, Nunito } from 'next/font/google'
 import React from 'react'
 
 import { Footer } from '@/components/Footer'
@@ -8,7 +8,8 @@ import { getClient } from '@/lib/payload'
 
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap' })
+const fredoka = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' })
 
 export const metadata = {
   title: { default: "Sego Lily Children's Garden", template: "%s | Sego Lily Children's Garden" },
@@ -21,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const payload = await getClient()
   const settings = await payload.findGlobal({ slug: 'site-settings', depth: 1 })
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${nunito.variable} ${fredoka.variable}`}>
       <body>
         <LayoutSlots>
           <Header settings={settings} />
